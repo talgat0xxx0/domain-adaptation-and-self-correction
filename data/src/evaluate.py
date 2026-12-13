@@ -13,10 +13,6 @@ from peft import PeftModel
 # ======================================================
 VAL_DATA    = "/content/gdrive/MyDrive/trns/gpt_dataset"
 
-
-
-
-
 MODEL_PATH  = "google/gemma-3-4b-it"
 SAVE_CSV    = "/content/gdrive/MyDrive/llama_eval_results_batched.csv"
 # ВНИМАНИЕ: Здесь должен быть путь к LoRA, обученной именно для Llama-3.1
@@ -90,22 +86,7 @@ def bigram_overlap_ratio(doc, summary):
     overlap = sum(1 for bg in sum_bigrams if bg in doc_bigrams)
     return overlap / len(sum_bigrams)
 
-def ssbuild_verification_prompt(document: str, summary: str) -> str:
-    return tokenizer.apply_chat_template(
-        [{
-            "role": "user",
-            "content": (
-                "Сен редакторсың. Төмендегі мәтінді және оған жасалған қысқаша мазмұндаманы салыстыр.\n"
-                "Тапсырма: Қысқаша мазмұндамада фактологиялық қателер немесе мәтінде жоқ ақпарат (галлюцинация) бар ма? "
-                "Тексеріп, қысқаша жауап бер (Қате жоқ / Қате табылды: себебі).\n\n"
-                f"Түпнұсқа мәтін: {document}\n\n"
-                f"Генерацияланған мазмұндама: {summary}\n\n"
-                "Тексеру нәтижесі:"
-            )
-        }],
-        tokenize=False,
-        add_generation_prompt=True
-    )
+
 def build_verification_prompt(document: str, summary: str) -> str:
     return tokenizer.apply_chat_template(
         [{
@@ -358,7 +339,7 @@ print("\n" + "="*50)
 print("📊 АНАЛИЗ УЛУЧШЕНИЙ (REFINEMENT):")
 print("="*50)
 
-for i in range(min(20, len(docs))):#for i in range(min(5, len(docs))): # Показываем первые 5 для контроля
+for i in range(min(20, len(docs))):
     print(f"\n🔹 ПРИМЕР {i+1}")
     print(f"✅ Эталон (Reference): {refs[i][:100]}...")
     print(f"1️⃣ Первая попытка (Initial): {preds[i]}")
