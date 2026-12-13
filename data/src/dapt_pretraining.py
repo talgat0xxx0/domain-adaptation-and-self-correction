@@ -168,7 +168,7 @@ def preprocess_old(example):
         }
     ]
 
-    #full_prompt = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=False)
+    
     messages_user = [messages[0]]
 
     prompt_only = tokenizer.apply_chat_template(
@@ -209,8 +209,6 @@ def preprocess_old(example):
     labels = [l if l != tokenizer.pad_token_id else -100 for l in labels]
 
 
-
-
     return {
         "input_ids": input_ids,
         "attention_mask": attention_mask,
@@ -248,7 +246,6 @@ training_args = TrainingArguments(
     report_to="none",
     logging_first_step=True,
     
-
     optim="paged_adamw_8bit",
     remove_unused_columns=False
 
@@ -256,7 +253,7 @@ training_args = TrainingArguments(
 
 # Trainer
 
-trainer = Trainer(#trainer = SFTTrainer(
+trainer = Trainer(
     model=model,
     train_dataset=train_dataset,
     eval_dataset=val_dataset,
